@@ -5,6 +5,7 @@
 <br>
 
 <img src="./assets/profile-avatar.gif" width="180" alt="Animated circular GitHub profile avatar" />
+<!-- GitHub Actions checks the profile image every five minutes and refreshes this animation when it changes. -->
 
 <br>
 <br>
