@@ -4,7 +4,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=45&pause=1000&color=8B5CF6&center=true&vCenter=true&width=500&lines=Miko%C5%82aj+(Mi1ku)" alt="Typing SVG" />
 <br>
 
-<img src="https://i1.sndcdn.com/artworks-KI7d1Wz5vUayT1pt-MN6LmA-t500x500.jpg" width="180" alt="Vkie - mój ulubiony raper (to nie ja)" style="border-radius: 50%; border: 5px solid #8b5cf6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);" />
+<img src="https://github.com/Mi1ku.png" width="180" alt="Mikolaj Kus GitHub profile photo" style="border-radius: 50%; border: 5px solid #8b5cf6; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);" />
 
 <br>
 <br>
