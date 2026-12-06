@@ -4,8 +4,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=45&pause=1000&color=8B5CF6&center=true&vCenter=true&width=500&lines=Mi1ku" alt="Typing SVG" />
 <br>
 
-<img src="./assets/profile-avatar.gif" width="180" alt="Animated circular GitHub profile avatar" />
-<!-- GitHub Actions checks the profile image every five minutes and refreshes this animation when it changes. -->
+<img src="https://github.com/Mi1ku.png?size=360" width="180" alt="Avatar GitHub Mi1ku" />
 
 <br>
 <br>
