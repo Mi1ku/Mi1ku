@@ -4,7 +4,8 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=45&pause=1000&color=8B5CF6&center=true&vCenter=true&width=500&lines=Mi1ku" alt="Typing SVG" />
 <br>
 
-<img src="https://github.com/Mi1ku.png?size=360" width="180" alt="Avatar GitHub Mi1ku" />
+<img src="./assets/profile-avatar.gif" width="180" alt="Avatar GitHub Mi1ku z animowanym obramowaniem" />
+<!-- GitHub Actions refreshes the framed image when the profile avatar changes. -->
 
 <br>
 <br>
