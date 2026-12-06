@@ -1,31 +1,15 @@
 import math
-from io import BytesIO
 from pathlib import Path
-from urllib.request import Request, urlopen
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 
 
-AVATAR_URL = "https://github.com/Mi1ku.png"
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "profile-avatar.gif"
 SIZE = 240
 SCALE = 3
 FRAME_COUNT = 24
 FRAME_DURATION_MS = 80
 TRANSPARENT_INDEX = 255
-
-
-def fetch_avatar():
-    request = Request(AVATAR_URL, headers={"User-Agent": "Mi1ku-profile-avatar-refresh"})
-    with urlopen(request, timeout=20) as response:
-        image_data = response.read(10 * 1024 * 1024 + 1)
-
-    if len(image_data) > 10 * 1024 * 1024:
-        raise ValueError("The GitHub avatar response exceeded the 10 MB limit.")
-
-    with Image.open(BytesIO(image_data)) as image:
-        image.seek(0)
-        return image.convert("RGB")
 
 
 def draw_arc(draw, bounds, start, length, color, width):
@@ -38,10 +22,10 @@ def draw_arc(draw, bounds, start, length, color, width):
     draw.arc(bounds, start=0, end=end - 360, fill=color, width=width)
 
 
-def make_frame(avatar, frame_number):
+def make_frame(frame_number):
     canvas_size = SIZE * SCALE
     center = canvas_size // 2
-    avatar_size = 170 * SCALE
+    logo_size = 170 * SCALE
     ring_radius = 106 * SCALE
     ring_bounds = (
         center - ring_radius,
@@ -69,25 +53,43 @@ def make_frame(avatar, frame_number):
         fill=(215, 245, 255, 255),
     )
 
-    avatar = ImageOps.fit(
-        avatar,
-        (avatar_size, avatar_size),
-        method=Image.Resampling.LANCZOS,
-        centering=(0.5, 0.5),
-    )
-    mask = Image.new("L", (avatar_size, avatar_size), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, avatar_size - 1, avatar_size - 1), fill=255)
-    avatar_position = (center - avatar_size // 2, center - avatar_size // 2)
-    canvas.paste(avatar, avatar_position, mask)
     draw.ellipse(
         (
-            avatar_position[0] - SCALE,
-            avatar_position[1] - SCALE,
-            avatar_position[0] + avatar_size + SCALE,
-            avatar_position[1] + avatar_size + SCALE,
+            center - logo_size // 2,
+            center - logo_size // 2,
+            center + logo_size // 2,
+            center + logo_size // 2,
         ),
+        fill=(13, 18, 37, 255),
         outline=(227, 216, 255, 255),
         width=2 * SCALE,
+    )
+    draw.line(
+        (
+            center - 62 * SCALE,
+            center + 42 * SCALE,
+            center - 62 * SCALE,
+            center - 42 * SCALE,
+            center,
+            center + 8 * SCALE,
+            center + 62 * SCALE,
+            center - 42 * SCALE,
+            center + 62 * SCALE,
+            center + 42 * SCALE,
+        ),
+        fill=(164, 119, 255, 255),
+        width=10 * SCALE,
+        joint="curve",
+    )
+    draw.line(
+        (
+            center - 45 * SCALE,
+            center + 55 * SCALE,
+            center + 45 * SCALE,
+            center + 55 * SCALE,
+        ),
+        fill=(89, 217, 255, 255),
+        width=5 * SCALE,
     )
 
     return canvas.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
@@ -109,8 +111,7 @@ def to_gif_frame(frame, palette=None):
 
 
 def main():
-    avatar = fetch_avatar()
-    rgba_frames = [make_frame(avatar, index) for index in range(FRAME_COUNT)]
+    rgba_frames = [make_frame(index) for index in range(FRAME_COUNT)]
     palette = to_gif_frame(rgba_frames[0]).copy()
     frames = [palette]
     frames.extend(to_gif_frame(frame, palette=palette) for frame in rgba_frames[1:])
